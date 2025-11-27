@@ -1,0 +1,182 @@
+﻿<Window x:Class="demo.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление заказами - ООО «Обувь»" 
+        Height="650" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5"
+        FontFamily="Segoe UI"
+        Icon="/Images/Icon.png"
+        MinHeight="650" MinWidth="1000"
+        MaxHeight="850" MaxWidth="1200">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" Padding="25" Margin="0,0,0,15" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Image Source="/Images/Icon.png" Width="32" Height="32" Margin="0,0,15,0"/>
+                <TextBlock Text="УПРАВЛЕНИЕ ЗАКАЗАМИ" 
+                          FontSize="24" 
+                          FontWeight="SemiBold"
+                          Foreground="#2C3E50"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" Padding="20" Margin="0,0,0,15" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Поиск:" 
+                                  FontWeight="Normal" 
+                                  Margin="0,0,10,0"
+                                  VerticalAlignment="Center"
+                                  Foreground="#2C3E50"/>
+                        <TextBox x:Name="SearchTextBox" 
+                                Width="220" Height="35" 
+                                Padding="10,0"
+                                BorderBrush="#E0E0E0" 
+                                BorderThickness="1"
+                                Background="White"
+                                FontSize="14"
+                                ToolTip="Поиск по клиенту, адресу, статусу или названию товара"
+                                TextChanged="SearchTextBox_TextChanged"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Сортировка:" 
+                                  FontWeight="Normal" 
+                                  Margin="0,0,10,0"
+                                  VerticalAlignment="Center"
+                                  Foreground="#2C3E50"/>
+                        <ComboBox x:Name="SortComboBox" 
+                                 Width="200" Height="35"
+                                 Background="White"
+                                 BorderBrush="#E0E0E0"
+                                 BorderThickness="1"
+                                 Padding="8"
+                                 FontSize="14"
+                                 SelectionChanged="SortComboBox_SelectionChanged">
+                            <ComboBoxItem Content="Дата заказа (новые)" Tag="order_date_desc"/>
+                            <ComboBoxItem Content="Дата заказа (старые)" Tag="order_date_asc"/>
+                            <ComboBoxItem Content="Клиент (А-Я)" Tag="client_asc"/>
+                            <ComboBoxItem Content="Клиент (Я-А)" Tag="client_desc"/>
+                            <ComboBoxItem Content="Статус" Tag="status_asc"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,15,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Статус:" 
+                                  FontWeight="Normal" 
+                                  Margin="0,0,10,0"
+                                  VerticalAlignment="Center"
+                                  Foreground="#2C3E50"/>
+                        <ComboBox x:Name="StatusFilterComboBox" 
+                                 Width="150" Height="35" 
+                                 Background="White"
+                                 BorderBrush="#E0E0E0"
+                                 BorderThickness="1"
+                                 Padding="5"
+                                 FontSize="14"
+                                 DisplayMemberPath="name_status" 
+                                 SelectedValuePath="status_id"
+                                 SelectionChanged="FilterComboBox_SelectionChanged">
+                            <ComboBoxItem Content="Все статусы" IsSelected="True"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Период:" 
+                                  FontWeight="Normal" 
+                                  Margin="0,0,10,0"
+                                  VerticalAlignment="Center"
+                                  Foreground="#2C3E50"/>
+                        <DatePicker x:Name="DateFromPicker" 
+                                   Width="130" Height="35" 
+                                   Background="White"
+                                   BorderBrush="#E0E0E0"
+                                   BorderThickness="1"
+                                   FontSize="14"
+                                   SelectedDateChanged="DateFilter_Changed"
+                                   ToolTip="Дата с"/>
+                        <TextBlock Text="по" Margin="8,0,8,0" VerticalAlignment="Center" Foreground="#7F8C8D"/>
+                        <DatePicker x:Name="DateToPicker" 
+                                   Width="130" Height="35" 
+                                   Background="White"
+                                   BorderBrush="#E0E0E0"
+                                   BorderThickness="1"
+                                   FontSize="14"
+                                   SelectedDateChanged="DateFilter_Changed"
+                                   ToolTip="Дата по"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="2" 
+                           x:Name="ClearFiltersBtn" 
+                           Content="СБРОСИТЬ" 
+                           Width="120" Height="35" 
+                           Background="#7F8C8D"
+                           FontWeight="Normal"
+                           FontSize="12"
+                           Foreground="White"
+                           BorderBrush="#7F8C8D"
+                           BorderThickness="0"
+                           Cursor="Hand"
+                           Click="ClearFiltersBtn_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Background="White" Padding="10" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="OrderPanel" Orientation="Vertical"/>
+            </ScrollViewer>
+        </Border>
+
+        <Border Grid.Row="3" Background="White" Padding="20" Margin="0,15,0,0" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="AddBtn" 
+                       Content="ДОБАВИТЬ ЗАКАЗ" 
+                       Width="160" Height="40"
+                       Background="#4A90E2"
+                       FontWeight="SemiBold"
+                       FontSize="14"
+                       Foreground="White"
+                       BorderBrush="#4A90E2"
+                       BorderThickness="0"
+                       Margin="0,0,10,0"
+                       Cursor="Hand"
+                       Click="AddBtn_Click"/>
+
+                <Button x:Name="ExitBtn" 
+                       Content="ВЫЙТИ" 
+                       Width="120" Height="40"
+                       Background="Transparent"
+                       FontWeight="Normal"
+                       FontSize="14"
+                       Foreground="#7F8C8D"
+                       BorderBrush="#E0E0E0"
+                       BorderThickness="1"
+                       Cursor="Hand"
+                       Click="ExitBtn_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
